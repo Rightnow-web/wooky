@@ -1,0 +1,13 @@
+{
+  "name": "@wooky/agent",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Contesto, prompt, ciclo tool-calling, controlli sulla risposta (fase 1)",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

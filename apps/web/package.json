@@ -1,0 +1,22 @@
+{
+  "name": "@wooky/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Next.js: pannello del titolare, pagina di attivazione, callback OAuth (fase 3)",
+  "scripts": {
+    "dev": "next dev --port 3001",
+    "build": "next build",
+    "start": "next start --port 3001",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0"
+  }
+}

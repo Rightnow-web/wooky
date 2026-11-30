@@ -1,0 +1,15 @@
+nome: "sì grazie scritto conferma la proposta, sì però alle 12 no"
+rif_registro: ["9.6-1", "9.6-2"]
+ora: "2026-11-30 10:00"
+servizi:
+  - { id: manicure, nome: Manicure, durata_min: 45 }
+orari:
+  - { giorno: 2, dalle: "09:00", alle: "13:00" }
+cliente: { nome: Federica }
+passi:
+  - passo: { tipo: testo, testo: "Manicure martedì alle 10" }
+    atteso: { proposta_aperta: prenota }
+  - passo: { tipo: testo, testo: "sì però alle 12" }
+    atteso: { agente_chiamato: true, proposta_aperta: prenota, prenotazioni_confermate: 0 }
+  - passo: { tipo: testo, testo: "sì grazie" }
+    atteso: { agente_chiamato: false, prenotazioni_confermate: 1 }

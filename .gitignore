@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.next/
+out/
+coverage/
+*.log
+.DS_Store
+
+# segreti
+.env
+.env.*
+!.env.example
+
+# supabase locale
+supabase/.branches/
+supabase/.temp/

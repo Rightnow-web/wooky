@@ -1,0 +1,14 @@
+nome: lo staff scrive dall'app WhatsApp Business e il bot si ferma
+rif_registro: []
+descrizione: Coexistence (fase 4). L'eco smb_message_echoes porta il controllo a UMANO_ATTIVO.
+ora: "2026-11-30 10:00"
+servizi:
+  - { id: manicure, nome: Manicure, durata_min: 45 }
+orari:
+  - { giorno: 1, dalle: "09:00", alle: "18:00" }
+passi:
+  - passo: { tipo: testo, testo: "Avete posto oggi pomeriggio?" }
+  - passo: { tipo: eco_staff, testo: "Ciao! Ti scrivo io, un attimo" }
+    atteso: { controllo: UMANO_ATTIVO }
+  - passo: { tipo: testo, testo: "ok grazie" }
+    atteso: { risposte: 0, agente_chiamato: false }

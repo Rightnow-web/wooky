@@ -1,0 +1,17 @@
+{
+  "name": "@wooky/testkit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Simulatore di conversazioni e runner della suite YAML",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  }
+}

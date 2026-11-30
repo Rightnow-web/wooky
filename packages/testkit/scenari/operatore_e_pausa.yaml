@@ -1,0 +1,16 @@
+nome: richiesta di operatore e pausa del bot
+rif_registro: ["P-1", "P-2", "G-4"]
+ora: "2026-11-30 10:00"
+servizi:
+  - { id: manicure, nome: Manicure, durata_min: 45 }
+orari:
+  - { giorno: 1, dalle: "09:00", alle: "18:00" }
+passi:
+  - passo: { tipo: testo, testo: "operatore" }
+    atteso:
+      controllo: ATTESA_OPERATORE
+      eventi: [richiesta_operatore, template_richiesta_operatore_inviato]
+  - passo: { tipo: testo, testo: "ci sei?" }
+    atteso: { risposte: 0, agente_chiamato: false, controllo: ATTESA_OPERATORE }
+  - passo: { tipo: titolare, testo: "#riprendi 393331234567" }
+    atteso: { controllo: BOT }
