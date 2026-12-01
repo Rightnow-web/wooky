@@ -118,7 +118,7 @@ docs/            specifica, prompt, riferimenti dal pilota
 
 ## 4. Modello dei dati
 
-Punto di partenza: lo schema del pilota (`docs/riferimento_pilota/pilota_schema.sql`, esportato con `pg_dump --schema-only`). I nomi italiani del dominio restano (attivita, clienti, prenotazioni, servizi, orari_lavoro, azioni_in_attesa, richieste_operatore, messaggi): rendono semplice migrare i dati del pilota e restano coerenti con prompt e testi.
+Punto di partenza: lo schema del pilota (`docs/riferimento_pilota/pilota_schema.sql`, esportato con `pg_dump --schema-only` il 1/12/2026). Migrazioni in `supabase/migrations/`, conservazione dei messaggi 90 giorni (decisione del 1/12/2026). I nomi italiani del dominio restano (attivita, clienti, prenotazioni, servizi, orari_lavoro, azioni_in_attesa, richieste_operatore, messaggi): rendono semplice migrare i dati del pilota e restano coerenti con prompt e testi.
 
 Tutte le tabelle hanno `attivita_id` e RLS attiva.
 
@@ -507,7 +507,7 @@ Scenari da coprire: tutti i test del registro del pilota (`docs/registro_test_pi
 
 | Fase | Contenuto | Fatto quando | Stato |
 |---|---|---|---|
-| 0. Fondamenta | Monorepo, Supabase `wooky-dev`, migrazioni dallo schema del pilota + modifiche della sezione 4, CI, testkit | Migrazioni applicate, CI verde | In corso (30/11) |
+| 0. Fondamenta | Monorepo, Supabase `wooky-dev`, migrazioni dallo schema del pilota + modifiche della sezione 4, CI, testkit | Migrazioni applicate, CI verde | Fatta (1/12) |
 | 1. Cuore | Webhook Meta, normalizzazione, vocali, debounce, orchestratore, agente con tool, proposte, bottoni, "sì" scritto, controlli, outbox; una sola attività configurata a mano sul numero di prova | La suite di conversazioni passa per i casi senza Calendar push, promemoria e titolare | |
 | 2. Lavori periodici e Calendar | Promemoria, scadenze, pulizia, comandi del titolare, passaggio all'operatore, Google Calendar con push e sync incrementale | Tutti gli scenari del pilota passano | |
 | 3. Più attività | Embedded Signup (account di prova finché Meta non approva), OAuth Google, pannello, creazione dei template, `account_update` | Due attività di prova attive insieme senza vedersi i dati | |

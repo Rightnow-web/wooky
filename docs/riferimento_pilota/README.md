@@ -4,7 +4,7 @@ Copie di lavoro del pilota. La fonte di verità sono i workflow n8n (id nella sp
 
 Da aggiungere:
 
-- `pilota_schema.sql` – `pg_dump --schema-only` del database del pilota (base della prima migrazione);
+- `pilota_schema.sql` – `pg_dump --schema-only` del database del pilota del 1/12/2026 (base della prima migrazione), presente;
 - `queries/` – query SQL dei nodi Postgres (contesto, si_scritto, comando_titolare, avviso_pausa, da_ricordare, allinea_da_calendar, pulizia);
 - codice JS dei nodi Code (controlla_risposta, componi_risposta_esegui_azione, decidi_promemoria, avviso_sincronizza_calendar);
 - `n8n/` – export JSON dei workflow.

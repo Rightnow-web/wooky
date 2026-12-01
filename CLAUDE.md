@@ -45,6 +45,23 @@ pnpm db:types         # rigenera packages/db/src/database.types.ts
 - `wooky-prod`: da creare prima della prima attività reale, su piano a pagamento.
 - Meta: app "Rightnow Communication" (Tech Provider senza Solution Partner, richiesta in corso). Prima dell'approvazione solo numero di prova e account di prova.
 
+## Database
+
+- `supabase/migrations/`: schema del pilota (dump reale in `docs/riferimento_pilota/pilota_schema.sql`), modifiche della specifica sezione 4, correzioni degli advisor. Già applicate a `wooky-dev`.
+- RLS su tutte le tabelle. Il server usa il ruolo di servizio. Il pannello legge solo le attività di cui l'utente è membro (`membri_attivita`), tramite `privato.ruolo_in_attivita()` (schema non esposto via API).
+- `credenziali`, `outbox`, `webhook_grezzi`: nessuna policy, solo il server.
+- Vincolo `attivita_sanitario_non_attivabile`: un'attività del settore sanitario non può andare in stato demo o attiva.
+- Conservazione dei messaggi: 90 giorni (`attivita.conservazione_messaggi_giorni`, decisione del 1/12/2026).
+- Dopo ogni migrazione: `supabase db push`, poi `pnpm db:types` e controllare gli advisor di Supabase.
+
 ## Stato
 
-Fase 0 in corso (30/11/2026): monorepo, CI, testkit, funzioni pure del pilota (sì scritto, filtro vocali, firma webhook), progetto Supabase. Manca la migrazione iniziale dallo schema reale del pilota (`docs/riferimento_pilota/pilota_schema.sql`).
+**Fase 0 completata il 1/12/2026**: monorepo, CI, testkit, funzioni pure del pilota (sì scritto, filtro vocali, firma webhook), progetto Supabase con le migrazioni applicate.
+
+Prossimi passi (fase 1, specifica sezione 12):
+
+1. `pnpm db:types` per generare i tipi del database (oggi c'è un segnaposto).
+2. Estrarre dai workflow n8n le query e il codice dei nodi in `docs/riferimento_pilota/` (MCP di n8n, sola lettura).
+3. Trasformare le 23 conversazioni di prova del prompt e il registro test del pilota in scenari YAML.
+4. Ingresso dei webhook Meta: salvataggio in `webhook_grezzi`, job "normalizza" con pg-boss, dedup sul wamid.
+5. Debounce per cliente, orchestratore, agente con i tool, proposte e bottoni, outbox.
